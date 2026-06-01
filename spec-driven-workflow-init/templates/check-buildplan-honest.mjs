@@ -71,7 +71,7 @@ for (const {line, raw} of rows) {
   // Defer without owner?
   const deferSection = body.match(/##\s*(?:\d+\.\s*)?Defer(?:red)?[\s\S]*?(?=^##\s|\Z)/im);
   if (deferSection) {
-    const ownerRe = /→\s*(m[\w-]+|build-plan|[A-Z][A-Z0-9-]+-\d+|#\d+)/;
+    const ownerRe = /→\s*(m[\w-]+|build-plan|[A-Z][A-Z0-9-]+-\d+|#\d+)/u;
     const deferLines = deferSection[0]
       .split("\n")
       .filter((l) => /^[-*|]\s/.test(l.trim()) && !/^- \[x\]/.test(l.trim()));

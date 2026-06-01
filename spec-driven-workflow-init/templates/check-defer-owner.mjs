@@ -20,7 +20,7 @@ if (!existsSync(CHANGES_DIR)) {
   process.exit(0);
 }
 
-const OWNER_RE = /→\s*(m[\w-]+|build-plan\s*§[\w\s-]+|[A-Z][A-Z0-9-]+-\d+|#\d+)/;
+const OWNER_RE = /→\s*(m[\w-]+|build-plan\s*§[^.|]+?(?=\s*[.|]|$)|[A-Z][A-Z0-9-]+-\d+|#\d+)/u;
 const SECTION_RE = /^##+\s*(?:\d+\.\s*)?Defer(?:red)?\b/i;
 
 function walk(dir) {
